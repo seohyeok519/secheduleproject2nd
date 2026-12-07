@@ -4,6 +4,7 @@ package com.secheduleproject2nd.schedule.controller;
 import com.secheduleproject2nd.schedule.dto.*;
 import com.secheduleproject2nd.schedule.service.ScheduleService;
 import com.secheduleproject2nd.session.dto.SessionUser;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,7 +21,7 @@ public class ScheduleController {
 
     @PostMapping("/schedules")
     public ResponseEntity<CreateScheduleResponse> createSchedule(
-            @RequestBody CreateScheduleRequest request,
+            @Valid  @RequestBody CreateScheduleRequest request,
             @SessionAttribute(name = "loginUser", required = false)
             SessionUser sessionUser) {
 
@@ -52,7 +53,7 @@ public class ScheduleController {
     @PutMapping("/schedules/{scheduleId}")
     public ResponseEntity<UpdateScheduleResponse> updateSchedule(
             @PathVariable Long scheduleId,
-            @RequestBody UpdateScheduleRequest request,
+            @Valid @RequestBody UpdateScheduleRequest request,
             @SessionAttribute(name = "loginUser",required = false)
             SessionUser sessionUser){
         if (sessionUser == null) {
@@ -66,7 +67,7 @@ public class ScheduleController {
     @DeleteMapping("/schedules/{scheduleId}")
     public ResponseEntity<Void> delete(
             @PathVariable Long scheduleId,
-            @RequestBody DeleteScheduleRequest request,
+            @Valid @RequestBody DeleteScheduleRequest request,
             @SessionAttribute(name = "loginUser", required = false)
             SessionUser sessionUser) {
 

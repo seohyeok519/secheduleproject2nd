@@ -1,8 +1,6 @@
 package com.secheduleproject2nd.user.controller;
 
 import com.secheduleproject2nd.user.dto.*;
-
-import com.secheduleproject2nd.user.dto.*;
 import com.secheduleproject2nd.user.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -46,7 +44,7 @@ public class UserController {
     @PutMapping("/users/{userId}")
     public ResponseEntity<UpdateUserResponse> updateUser(
             @PathVariable Long userId,
-            @RequestBody UpdateUserRequest request,
+            @Valid@RequestBody UpdateUserRequest request,
             @SessionAttribute(name = "loginUser", required = false)
             SessionUser sessionUser){
         UpdateUserResponse result = userService.update(userId,request);
@@ -55,7 +53,7 @@ public class UserController {
     @DeleteMapping("/users/{userId}")
     public ResponseEntity<Void> delete(
             @PathVariable Long userId,
-            @RequestBody DeleteUserRequest request,
+            @Valid @RequestBody DeleteUserRequest request,
             @SessionAttribute(name = "loginUser", required = false)
             SessionUser sessionUser
     ){
