@@ -10,4 +10,5 @@ public interface ScheduleRepository extends JpaRepository<Schedule, Long> {
 
     List<Schedule> findByUser_NameOrderByModifiedAtDesc(String name);
 
+
 }

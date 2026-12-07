@@ -10,4 +10,5 @@ public interface UserRepository extends JpaRepository<User,Long> {
     List<User> findAllByOrderByModifiedAtDesc();
     List<User> findByNameOrderByModifiedAtDesc(String name);
     Optional<User> findByEmail(String email);
+
 }
