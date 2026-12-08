@@ -10,7 +10,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
-
+import com.secheduleproject2nd.comment.repository.CommentRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.PageImpl;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,8 +23,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ScheduleService {
     private final ScheduleRepository scheduleRepository;
-    private final UserRepository userRepository; // 추가
-
+    private final UserRepository userRepository;
+    private final CommentRepository commentRepository;
     @Transactional
     public CreateScheduleResponse save(CreateScheduleRequest request, Long userId) {
 
@@ -90,6 +95,42 @@ public class ScheduleService {
             dtos.add(dto);
         }
         return dtos;
+    }
+    @Transactional(readOnly = true)
+    public Page<GetSchedulePageResponse> getPage(int page, int size) {
+
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by("modifiedAt").descending()
+        );
+
+        Page<Schedule> schedules = scheduleRepository.findAll(pageable);
+
+        List<GetSchedulePageResponse> dtos = new ArrayList<>();
+
+        for (Schedule schedule : schedules) {
+
+            Long commentCount = commentRepository
+                    .countByScheduleId(schedule.getId());
+
+            GetSchedulePageResponse dto = new GetSchedulePageResponse(
+                    schedule.getTitle(),
+                    schedule.getContent(),
+                    commentCount,
+                    schedule.getCreatedAt(),
+                    schedule.getModifiedAt(),
+                    schedule.getUser().getName()
+            );
+
+            dtos.add(dto);
+        }
+
+        return new PageImpl<>(
+                dtos,
+                pageable,
+                schedules.getTotalElements()
+        );
     }
 
     @Transactional
